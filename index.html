@@ -44,6 +44,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 1.05rem/1.45 Nunito
 .foot.no .btn{background:var(--no);box-shadow:0 5px 0 #B23535}
 .btn.p{background:var(--p);box-shadow:0 5px 0 var(--pd)}
 .end{text-align:center;padding-top:2rem}.end .m{font-size:5rem}.end .big{font-size:2rem;font-weight:900;color:var(--o)}
+.tabs{display:flex;gap:.6rem;padding:.8rem 1rem 0}
+.tabs button{flex:1;font:900 1rem Nunito,sans-serif;padding:.65rem;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--bg);color:var(--soft);cursor:pointer}
+.tabs button.on{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--bg))}
+details{border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:.3rem 1rem;margin-bottom:.8rem}
+summary{cursor:pointer;font-weight:900;font-size:1.1rem;padding:.5rem 0}
+details p{margin:.3rem 0 .8rem}
+.hint{color:var(--soft);margin:0 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+.card{min-height:120px;font:inherit;border:none;border-radius:16px;padding:.8rem;cursor:pointer;background:var(--p);box-shadow:0 5px 0 var(--pd);color:#fff;font-weight:900;font-size:1.05rem}
+.card .b{display:none}.card.on{background:var(--bg);color:var(--ink);border:2px solid var(--p);font-weight:700;font-size:.95rem}
+.card.on .f{display:none}.card.on .b{display:block}
 button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -69,9 +80,14 @@ let S={done:0,xp:0};try{const s=JSON.parse(localStorage.getItem("duohistory"));i
 const save=()=>{try{localStorage.setItem("duohistory",JSON.stringify(S))}catch(e){}};
 const A=document.getElementById("app"),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 let L,steps,k,hp,streak,sel,total;
-function home(){const msg=S.done>=U.length?"Você completou tudo! Pode repetir qualquer lição.":S.done?"Muito bem! Continue a trilha.":"Oi! Eu sou o Tito. Bora revisar para a prova?";
-A.innerHTML=`<div class="top"><div class="logo">DuoHistory</div><div class="stat" style="color:var(--o)">⚡ ${S.xp} XP</div></div><div class="path"><div class="mascot"><div class="m">🐢</div><div class="bub">${msg}</div></div>${U.map((u,j)=>`<button class="node ${j<S.done?"done":""}" data-j="${j}" ${j>S.done?"disabled":""} style="margin-left:${[0,90,0,-90][j%4]}px"><div class="c">${j>S.done?"🔒":u.e}</div><span>${u.n}</span></button>`).join("")}</div>`;
-A.querySelectorAll(".node").forEach(b=>b.onclick=()=>open(+b.dataset.j))}
+let V=0;
+const C=[["Tradição oral","Transmissão pela fala: histórias, cantos, rezas e ensinamentos."],["Tradição escrita","Registro de informações em livros, documentos e textos."],["Memória","Preserva a história, as origens e a identidade de um povo."],["Livros sagrados","Bíblia, Alcorão, Torá e Vedas."],["Mitos","Narrativas tradicionais que transmitem explicações, crenças e valores."],["Ritos","Práticas e cerimônias religiosas, como orações e celebrações."],["Símbolos","Imagens, objetos ou sinais que representam ideias e crenças."],["Resistência cultural","Preservação da memória, da cultura e das tradições."],["Diversidade religiosa","Existência de diferentes crenças e formas de expressar a fé."]];
+function hdr(){return`<div class="top"><div class="logo">DuoHistory</div><div class="stat" style="color:var(--o)">⚡ ${S.xp} XP</div></div><div class="tabs"><button data-v="0" class="${V?"":"on"}">🗺️ Trilha</button><button data-v="1" class="${V?"on":""}">📖 Estudar</button></div>`}
+function tabs(){A.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{V=+b.dataset.v;home();scrollTo(0,0)})}
+function study(){A.innerHTML=hdr()+`<div class="body">${U.filter(u=>u.l).map((u,j)=>`<details ${j?"":"open"}><summary>${u.e} ${u.n}</summary>${u.l.map(p=>`<p>${p}</p>`).join("")}</details>`).join("")}<h2 style="margin-top:1.6rem">Cartões de revisão</h2><p class="hint">Tente explicar o conceito e depois toque no cartão para ver a resposta.</p><div class="grid">${C.map(([a,b])=>`<button class="card"><span class="f">${a}</span><span class="b">${b}</span></button>`).join("")}</div></div>`;tabs();A.querySelectorAll(".card").forEach(c=>c.onclick=()=>c.classList.toggle("on"))}
+function home(){if(V)return study();const msg=S.done>=U.length?"Você completou tudo! Pode repetir qualquer lição.":S.done?"Muito bem! Continue a trilha.":"Oi! Eu sou o Tito. Bora revisar para a prova?";
+A.innerHTML=hdr()+`<div class="path"><div class="mascot"><div class="m">🐢</div><div class="bub">${msg}</div></div>${U.map((u,j)=>`<button class="node ${j<S.done?"done":""}" data-j="${j}" ${j>S.done?"disabled":""} style="margin-left:${[0,90,0,-90][j%4]}px"><div class="c">${j>S.done?"🔒":u.e}</div><span>${u.n}</span></button>`).join("")}</div>`;
+A.querySelectorAll(".node").forEach(b=>b.onclick=()=>open(+b.dataset.j));tabs()}
 function open(j){L=j;hp=5;streak=0;const u=U[j];
 const qs=u.l?u.q:mix(U.flatMap(x=>x.q)).slice(0,10);
 steps=(u.l?[{learn:1}]:[]).concat(qs.map(q=>({q})));total=steps.length;k=0;show()}
