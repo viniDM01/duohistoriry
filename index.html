@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DuoHistory – Revisão 6º ano</title>
+<meta name="claude:search" content="DuoHistory é um app de estudo em estilo de jogo, parecido com apps de idiomas, para revisar Ensino Religioso do 6º ano. Tem uma trilha de lições com corações, XP e sequência de acertos, um mascote tartaruga e um desafio final. Aborda tradição oral e escrita, livros sagrados, mitos, ritos, símbolos, resistência cultural e diversidade religiosa.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#3C3C3C;--soft:#8A8A8A;--line:#E5E5E5;--p:#7B4FD6;--pd:#5A35A8;--o:#FF9F1C;--ok:#3DBE5A;--okd:#2A9444;--okbg:#D7FFE0;--no:#EE4B4B;--nobg:#FFDFE0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131F24;--ink:#F1F7FB;--soft:#9AAAB2;--line:#37464F;--okbg:#1E3A26;--nobg:#3F2224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131F24;--ink:#F1F7FB;--soft:#9AAAB2;--line:#37464F;--okbg:#1E3A26;--nobg:#3F2224;color-scheme:dark}
+*{box-sizing:inherit}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 1.05rem/1.45 Nunito,system-ui,sans-serif}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-bottom:2px solid var(--line)}
+.logo{font-weight:900;font-size:1.5rem;color:var(--p);flex:1}
+.stat{font-weight:900}
+.path{flex:1;padding:1.5rem 1rem 3rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.mascot{display:flex;align-items:center;gap:.6rem;align-self:stretch}
+.mascot .m{font-size:3rem}
+.bub{border:2px solid var(--line);border-radius:16px;padding:.6rem .9rem}
+.node{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:none;border:none;font:inherit;color:var(--ink);cursor:pointer}
+.node .c{width:78px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:var(--p);box-shadow:0 7px 0 var(--pd)}
+.node.done .c{background:var(--o);box-shadow:0 7px 0 #C77700}
+.node:disabled{cursor:default}.node:disabled .c{background:var(--line);box-shadow:0 7px 0 #B8B8B8;filter:grayscale(1)}
+.node:not(:disabled):active .c{transform:translateY(5px);box-shadow:0 2px 0 var(--pd)}
+.node span{font-size:.9rem;max-width:170px;text-align:center}
+.lesson{flex:1;display:flex;flex-direction:column}
+.bar{flex:1;height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:10px;transition:width .3s}
+.x{background:none;border:none;font:900 1.6rem Nunito,sans-serif;color:var(--soft);cursor:pointer}
+.body{flex:1;padding:1.4rem 1rem}
+.body h2{font-size:1.45rem;margin:0 0 1rem;font-weight:900}
+.learn p{margin:.4rem 0 .9rem}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:.9rem 1rem;margin-bottom:.7rem;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.sel{border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,var(--bg))}
+.foot{padding:1rem;border-top:2px solid var(--line)}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.no{background:var(--nobg);border-color:transparent}
+.fb{margin:0 0 .8rem;font-weight:800}.foot.ok .fb{color:var(--okd)}.foot.no .fb{color:var(--no)}
+.btn{width:100%;font:900 1.1rem Nunito,sans-serif;padding:.85rem;border:none;border-radius:14px;color:#fff;background:var(--ok);box-shadow:0 5px 0 var(--okd);cursor:pointer}
+.btn:disabled{background:var(--line);box-shadow:0 5px 0 #B8B8B8;color:var(--soft);cursor:default}
+.foot.no .btn{background:var(--no);box-shadow:0 5px 0 #B23535}
+.btn.p{background:var(--p);box-shadow:0 5px 0 var(--pd)}
+.end{text-align:center;padding-top:2rem}.end .m{font-size:5rem}.end .big{font-size:2rem;font-weight:900;color:var(--o)}
+button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body><div class="app" id="app"></div>
+<script>
+(()=>{
+const U=[
+{n:"Oral e escrita",e:"🗣️",l:["<b>Tradição oral</b> é transmitir histórias, lendas, cantos, rezas e ensinamentos pela fala, de geração em geração.","<b>Tradição escrita</b> é registrar informações em livros e documentos, guardando o conhecimento ao longo do tempo.","A <b>memória de um povo</b> preserva suas origens, experiências e identidade."],
+q:[["O que é tradição oral?",["Transmitir conhecimentos pela fala","Guardar textos em bibliotecas","Escrever documentos oficiais"],"Tradição oral é passar ensinamentos pela fala."],["Qual é a característica da tradição escrita?",["Registra informações em livros e documentos","Só existe em músicas","Não preserva a memória"],"A escrita registra e guarda informações."],["Para que serve a memória de um povo?",["Preservar origens, experiências e identidade","Esquecer o passado","Só guardar datas"],"A memória preserva a identidade de um grupo."]]},
+{n:"Livros sagrados",e:"📜",l:["As religiões transmitem a fé por cantos, rezas e ensinamentos dos mais velhos, e também por livros sagrados:","Cristianismo → <b>Bíblia</b><br>Islamismo → <b>Alcorão</b><br>Judaísmo → <b>Torá</b><br>Hinduísmo → <b>Vedas</b>"],
+q:[["Qual livro sagrado pertence ao Islamismo?",["Alcorão","Torá","Vedas"],"O Alcorão é do Islamismo."],["Os Vedas são de qual religião?",["Hinduísmo","Judaísmo","Cristianismo"],"Os Vedas pertencem ao Hinduísmo."],["A Torá é o livro sagrado do:",["Judaísmo","Islamismo","Hinduísmo"],"A Torá é do Judaísmo."]]},
+{n:"Mitos e natureza",e:"🌿",l:["<b>Mitos</b> são narrativas tradicionais que transmitem explicações, crenças e valores de um povo.","Eles explicam a origem do mundo, dos seres humanos e de fenômenos como chuva, vento, sol e lua.","Em muitas tradições a natureza é <b>sagrada</b> e representa a vida e a criação."],
+q:[["O que são mitos?",["Narrativas tradicionais com crenças e valores","Mentiras sem importância","Notícias de jornal"],"Mitos mostram como um povo entende o mundo."],["Em muitas tradições, a natureza é vista como:",["Sagrada, representando a vida","Sem importância","Apenas um cenário"],"Água, árvores, sol e lua podem representar a criação."]]},
+{n:"Ritos e símbolos",e:"✝️",l:["<b>Ritos</b> são práticas e cerimônias, como orações, celebrações, batizados e casamentos.","<b>Símbolos</b> são imagens, objetos ou sinais que representam ideias. Ex.: a cruz para os cristãos.","<b>Textos religiosos</b> guardam ensinamentos e orientações."],
+q:[["Qual destes é um exemplo de rito?",["Um batizado","A cruz","Uma lenda"],"Ritos são cerimônias e práticas."],["A cruz, para os cristãos, é um:",["Símbolo","Rito","Mito"],"Símbolos representam ideias e crenças."]]},
+{n:"Resistência cultural",e:"✊🏾",l:["<b>Resistência cultural</b> é preservar a cultura, a memória e as tradições diante de preconceito e tentativas de apagamento.","<b>Religiões de matriz africana</b> preservam saberes e valores de origem africana.","<b>Povos indígenas</b> preservam suas línguas, histórias e saberes sobre a natureza."],
+q:[["O que significa resistência cultural?",["Preservar a cultura diante do apagamento","Abandonar as tradições","Proibir outras religiões"],"Resistir é manter as tradições vivas."],["Quem preserva saberes de origem africana?",["Religiões de matriz africana","Os autores dos Vedas","Nenhum grupo"],"Essas religiões mantêm vivas tradições africanas."]]},
+{n:"Diversidade religiosa",e:"🤝",l:["Respeitar a diversidade é reconhecer que existem diferentes crenças e formas de expressar a fé.","Ninguém deve sofrer piadas, discriminação ou violência por causa da religião.","Respeitar <b>não é ter a mesma crença</b>: é reconhecer o direito de cada um viver sua fé."],
+q:[["Respeitar a diversidade religiosa significa:",["Reconhecer o direito de cada um viver sua fé","Todos terem a mesma crença","Ignorar outras culturas"],"Respeito é reconhecer o direito do outro."],["Qual atitude mostra respeito?",["Dialogar e ouvir as pessoas","Zombar de símbolos religiosos","Excluir quem pensa diferente"],"Dialogar e ouvir são atitudes de respeito."]]}];
+U.push({n:"Desafio final",e:"🏆",l:null,q:[]});
+let S={done:0,xp:0};try{const s=JSON.parse(localStorage.getItem("duohistory"));if(s)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem("duohistory",JSON.stringify(S))}catch(e){}};
+const A=document.getElementById("app"),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let L,steps,k,hp,streak,sel,total;
+function home(){const msg=S.done>=U.length?"Você completou tudo! Pode repetir qualquer lição.":S.done?"Muito bem! Continue a trilha.":"Oi! Eu sou o Tito. Bora revisar para a prova?";
+A.innerHTML=`<div class="top"><div class="logo">DuoHistory</div><div class="stat" style="color:var(--o)">⚡ ${S.xp} XP</div></div><div class="path"><div class="mascot"><div class="m">🐢</div><div class="bub">${msg}</div></div>${U.map((u,j)=>`<button class="node ${j<S.done?"done":""}" data-j="${j}" ${j>S.done?"disabled":""} style="margin-left:${[0,90,0,-90][j%4]}px"><div class="c">${j>S.done?"🔒":u.e}</div><span>${u.n}</span></button>`).join("")}</div>`;
+A.querySelectorAll(".node").forEach(b=>b.onclick=()=>open(+b.dataset.j))}
+function open(j){L=j;hp=5;streak=0;const u=U[j];
+const qs=u.l?u.q:mix(U.flatMap(x=>x.q)).slice(0,10);
+steps=(u.l?[{learn:1}]:[]).concat(qs.map(q=>({q})));total=steps.length;k=0;show()}
+function top(){return`<div class="top"><button class="x" id="x" aria-label="Sair">✕</button><div class="bar"><i style="width:${Math.min(k,total)/total*100}%"></i></div><div class="stat" style="color:var(--no)">❤️ ${hp}</div></div>`}
+function show(){if(k>=steps.length)return win();const s=steps[k];sel=null;
+if(s.learn){A.innerHTML=top()+`<div class="body learn"><h2>${U[L].e} ${U[L].n}</h2>${U[L].l.map(p=>`<p>${p}</p>`).join("")}</div><div class="foot"><button class="btn p" id="go">Entendi, vamos praticar!</button></div>`;bind();document.getElementById("go").onclick=()=>{k++;show()};return}
+const[t,o,e]=s.q;const op=mix(o.map((x,i)=>[x,i==0]));
+A.innerHTML=top()+`<div class="body"><h2>${t}</h2>${op.map((x,i)=>`<button class="opt" data-i="${i}">${x[0]}</button>`).join("")}</div><div class="foot" id="ft"><p class="fb" id="fb" aria-live="polite"></p><button class="btn" id="go" disabled>Verificar</button></div>`;bind();
+A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.i;document.getElementById("go").disabled=false});
+document.getElementById("go").onclick=()=>check(op,e)}
+function bind(){document.getElementById("x").onclick=home}
+function check(op,e){const ok=op[sel][1],ft=document.getElementById("ft"),fb=document.getElementById("fb"),go=document.getElementById("go");
+A.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+if(ok){streak++;ft.className="foot ok";fb.textContent=(streak>=3?`🔥 ${streak} seguidas! `:"Muito bem! ")+e}
+else{streak=0;hp--;ft.className="foot no";fb.textContent="Resposta certa: "+op.find(x=>x[1])[0]+". "+e;steps.push(steps[k]);document.querySelector(".stat").textContent="❤️ "+hp}
+go.textContent="Continuar";go.onclick=()=>{k++;hp<=0?lose():show()};go.focus()}
+function win(){const xp=U[L].l?10:30;S.xp+=xp;if(L>=S.done)S.done=L+1;save();
+A.innerHTML=`<div class="body end"><div class="m">🐢🎉</div><h2>${L==U.length-1?"Desafio concluído!":"Lição completa!"}</h2><p class="big">+${xp} XP</p><p>Corações restantes: ❤️ ${hp}</p></div><div class="foot"><button class="btn" id="go">Continuar</button></div>`;document.getElementById("go").onclick=home}
+function lose(){A.innerHTML=`<div class="body end"><div class="m">🐢💔</div><h2>Acabaram os corações!</h2><p>Releia o conteúdo e tente de novo. Você consegue!</p></div><div class="foot"><button class="btn p" id="go">Tentar de novo</button></div>`;document.getElementById("go").onclick=()=>open(L)}
+home();
+})();
+</script>
+</body>
+</html>
